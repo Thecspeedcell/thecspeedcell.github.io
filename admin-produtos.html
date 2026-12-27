@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self' https://api.example.test; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Painel restrito para cadastrar e atualizar produtos do catálogo ThecSpeedCell.">
+  <title>Produtos — Painel ThecSpeedCell</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./admin-products.css">
+  <script src="./admin-products.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header">
+    <a class="brand" href="./" aria-label="ThecSpeedCell, início">
+      <img class="brand-image" src="./img/Logo%20Neon%20thecspeedcell_%20Tecnologia%20e%20Suporte.png"
+        alt="ThecSpeedCell — tecnologia rápida, soluções inteligentes" width="1254" height="1254">
+    </a>
+    <div class="header-actions">
+      <a class="button small outline" href="./#produtos">Ver catálogo ↗</a>
+      <button class="button small outline" id="logout-button" type="button" hidden>Sair</button>
+    </div>
+  </header>
+  <main id="conteudo" class="section product-admin">
+    <div class="eyebrow">PAINEL RESTRITO</div>
+    <h1>Produtos do catálogo.</h1>
+    <p class="product-admin-intro">Entre com uma conta de administrador ou técnico para cadastrar produtos e atualizar preço, estoque e visibilidade na loja.</p>
+
+    <form id="login-form" class="product-admin-card">
+      <h2>Acesso da equipe</h2>
+      <label>E-mail
+        <input name="email" type="email" autocomplete="username" maxlength="200" required>
+      </label>
+      <label>Senha
+        <input name="password" type="password" autocomplete="current-password" maxlength="72" required>
+      </label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="button" type="submit">Entrar no painel <span>↗</span></button>
+    </form>
+
+    <section id="product-manager" hidden>
+      <div class="section-heading">
+        <div><div class="eyebrow">ESTOQUE E LOJA</div><h2 id="product-form-title">Cadastrar produto</h2></div>
+        <button class="button small outline" id="refresh-products" type="button">Atualizar lista ⟳</button>
+      </div>
+      <form id="product-form" class="product-admin-card">
+        <input name="id" type="hidden">
+        <div class="form-row">
+          <label>Nome do produto
+            <input name="nome" maxlength="255" required>
+          </label>
+          <label>Categoria
+            <input name="categoria" maxlength="120" placeholder="Ex.: Capas" required>
+          </label>
+        </div>
+        <label>Descrição
+          <textarea name="descricao" maxlength="2000" rows="3"></textarea>
+        </label>
+        <div class="form-row">
+          <label>Preço de custo (R$)
+            <input name="preco_custo" type="number" min="0" max="9999999.99" step="0.01" value="0" required>
+          </label>
+          <label>Preço de venda (R$)
+            <input name="preco_venda" type="number" min="0" max="9999999.99" step="0.01" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Quantidade em estoque
+            <input name="quantidade" type="number" min="0" max="2147483647" step="1" value="0" required>
+          </label>
+          <label>Estoque mínimo
+            <input name="estoque_minimo" type="number" min="0" max="2147483647" step="1" value="5" required>
+          </label>
+        </div>
+        <label>Imagem (URL HTTPS, opcional)
+          <input name="imagem_url" type="url" maxlength="1000" placeholder="https://...">
+        </label>
+        <label class="product-admin-check">
+          <input name="visivel_cliente" type="checkbox" checked>
+          Exibir no catálogo público e permitir adicionar ao carrinho
+        </label>
+        <p class="form-error" id="product-error" role="alert"></p>
+        <div class="entry-actions">
+          <button class="button" type="submit" id="save-product">Cadastrar produto <span>↗</span></button>
+          <button class="button outline" type="button" id="cancel-edit" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <h2 class="portal-section-title">Produtos cadastrados</h2>
+      <p class="form-error" id="list-error" role="alert"></p>
+      <div id="managed-products" class="managed-products" aria-live="polite">
+        <p class="portal-empty">Carregando produtos…</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer section footer-bottom">
+    <a href="./">← Voltar ao site</a>
+    <span>© <span id="year"></span> ThecSpeedCell</span>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

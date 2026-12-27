@@ -1,0 +1,14 @@
+.product-admin{padding-top:48px}
+.product-admin h1{font-size:clamp(36px,5vw,58px);letter-spacing:-2px}
+.product-admin-intro{max-width:680px;margin-top:16px}
+.product-admin-card{max-width:780px;margin:32px 0;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.product-admin-card h2{font-size:22px;margin-bottom:8px}
+.product-admin-card .button{margin-top:8px}
+.product-admin-check{display:flex;align-items:center;gap:12px;margin-top:20px;color:var(--muted);font-size:12px}
+.product-admin-check input{width:18px;height:18px;accent-color:var(--green)}
+.managed-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.managed-product{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.managed-product h3{font-size:14px;margin:4px 0 7px}
+.managed-product p{font-size:11px}
+.product-admin .footer-bottom{max-width:1192px;margin:0 auto}
+@media(max-width:700px){.product-admin{padding-top:28px}.product-admin-card{padding:20px}.managed-products{grid-template-columns:1fr}.product-admin .form-row{grid-template-columns:1fr}.product-admin .section-heading{align-items:center;gap:12px}.product-admin .section-heading h2{font-size:25px}.product-admin .header{padding:18px 22px}}
